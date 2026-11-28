@@ -53,7 +53,16 @@
       "reactCompiler": true
     },
     "extra": {
-      "googleIosClientId": "872236907087-4e2eokbu9cbrgu3448rgmnqrg5a14ntl.apps.googleusercontent.com"
-    }
+      "googleIosClientId": "872236907087-4e2eokbu9cbrgu3448rgmnqrg5a14ntl.apps.googleusercontent.com",
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "0dee4f3e-ec3c-4bec-9110-f8f7a297410a"
+      }
+    },
+    "owner": "ddoniel"
   }
 }
