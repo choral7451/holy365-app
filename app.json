@@ -8,17 +8,17 @@
     "scheme": "holy365",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon",
       "bundleIdentifier": "com.holy365.app",
       "usesAppleSignIn": true,
       "supportsTablet": false,
       "config": {
         "usesNonExemptEncryption": false
-      }
+      },
+      "appleTeamId": "D7RV3R6ALY"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#ffffff",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -30,17 +30,30 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#0064ff",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "backgroundColor": "#ffffff",
+          "image": "./assets/images/logo-wordmark.png",
+          "imageWidth": 220,
+          "dark": {
+            "backgroundColor": "#101012",
+            "image": "./assets/images/logo-wordmark.png"
+          }
         }
       ],
       "expo-secure-store",
-      "expo-apple-authentication"
+      "expo-apple-authentication",
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.872236907087-4e2eokbu9cbrgu3448rgmnqrg5a14ntl"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "googleIosClientId": "872236907087-4e2eokbu9cbrgu3448rgmnqrg5a14ntl.apps.googleusercontent.com"
     }
   }
 }
