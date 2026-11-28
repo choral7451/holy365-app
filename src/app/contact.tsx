@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { HeaderBar } from '@/components/header-bar';
 import { Button, T } from '@/components/ui';
 import { api, errorText } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
@@ -46,12 +47,7 @@ export default function Contact() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.paper }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <View style={{ paddingTop: insets.top + 4, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', height: insets.top + 48 }}>
-        <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Back" hitSlop={10} style={{ width: 44, height: 44, justifyContent: 'center' }}>
-          <T size={28} tone="indigo" style={{ lineHeight: 30 }}>‹</T>
-        </Pressable>
-        <T size={17} weight="700" style={{ flex: 1, textAlign: 'center', marginRight: 44 }}>Contact us</T>
-      </View>
+      <HeaderBar title="Contact us" />
 
       {sent ? (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28, gap: 10 }}>

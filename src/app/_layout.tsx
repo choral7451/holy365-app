@@ -23,11 +23,13 @@ function RootStack() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="write/[book]/[chapter]" options={{ gestureEnabled: true }} />
         <Stack.Screen name="contact" />
+        <Stack.Screen name="help" />
         <Stack.Screen name="blocked" />
       </Stack.Protected>
       <Stack.Protected guard={!user}>
         <Stack.Screen name="login" />
       </Stack.Protected>
+      <Stack.Screen name="legal/[doc]" />
     </Stack>
   );
 }

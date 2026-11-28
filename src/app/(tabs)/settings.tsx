@@ -6,7 +6,6 @@ import { Alert, Pressable, TextInput, View } from 'react-native';
 import { Button, Card, Screen, T } from '@/components/ui';
 import { api, errorText, writeTokens } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
-import { LINKS, openLink } from '@/lib/links';
 import { radius, usePalette } from '@/lib/theme';
 import type { User } from '@/lib/types';
 
@@ -91,17 +90,17 @@ export default function Settings() {
       </Card>
 
       <Card style={{ paddingVertical: 4 }}>
+        {row('Help', () => router.push('/help'))}
+        {divider}
         {row('Contact us', () => router.push('/contact'))}
         {divider}
         {row('Blocked users', () => router.push('/blocked'))}
       </Card>
 
       <Card style={{ paddingVertical: 4 }}>
-        {row('Privacy Policy', () => openLink(LINKS.privacy))}
+        {row('Privacy Policy', () => router.push('/legal/privacy'))}
         {divider}
-        {row('Terms of Use', () => openLink(LINKS.terms))}
-        {divider}
-        {row('Support', () => openLink(LINKS.support))}
+        {row('Terms of Use', () => router.push('/legal/terms'))}
       </Card>
 
       <Card style={{ paddingVertical: 4 }}>

@@ -1,5 +1,6 @@
 import * as AppleAuthentication from 'expo-apple-authentication';
 import Constants from 'expo-constants';
+import { router } from 'expo-router';
 import { Image } from 'expo-image';
 import { GoogleSignin, isCancelledResponse, isSuccessResponse } from '@react-native-google-signin/google-signin';
 import { useEffect, useState } from 'react';
@@ -8,7 +9,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { T } from '@/components/ui';
 import { errorText, publicApi } from '@/lib/api';
 import { useAuth, type LoginResult } from '@/lib/auth';
-import { LINKS, openLink } from '@/lib/links';
 import { usePalette } from '@/lib/theme';
 
 GoogleSignin.configure({ iosClientId: Constants.expoConfig?.extra?.googleIosClientId });
@@ -104,11 +104,11 @@ export default function Login() {
         </Pressable>
         <T tone="soft" size={12} style={{ textAlign: 'center' }}>
           {'By continuing you agree to the '}
-          <T size={12} tone="indigo" onPress={() => openLink(LINKS.terms)} accessibilityRole="link">
+          <T size={12} tone="indigo" onPress={() => router.push('/legal/terms')} accessibilityRole="link">
             Terms of Use
           </T>
           {' and '}
-          <T size={12} tone="indigo" onPress={() => openLink(LINKS.privacy)} accessibilityRole="link">
+          <T size={12} tone="indigo" onPress={() => router.push('/legal/privacy')} accessibilityRole="link">
             Privacy Policy
           </T>
           .

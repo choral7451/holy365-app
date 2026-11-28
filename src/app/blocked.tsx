@@ -1,6 +1,6 @@
-import { router } from 'expo-router';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { HeaderBar } from '@/components/header-bar';
 import { Card, T } from '@/components/ui';
 import { api } from '@/lib/api';
 import { usePalette } from '@/lib/theme';
@@ -14,12 +14,7 @@ export default function Blocked() {
 
   return (
     <View style={{ flex: 1, backgroundColor: c.paper }}>
-      <View style={{ paddingTop: insets.top + 4, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', height: insets.top + 48 }}>
-        <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Back" hitSlop={10} style={{ width: 44, height: 44, justifyContent: 'center' }}>
-          <T size={28} tone="indigo" style={{ lineHeight: 30 }}>‹</T>
-        </Pressable>
-        <T size={17} weight="700" style={{ flex: 1, textAlign: 'center', marginRight: 44 }}>Blocked users</T>
-      </View>
+      <HeaderBar title="Blocked users" />
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: insets.bottom + 24, gap: 12 }}>
         {data && data.users.length === 0 && (
           <Card>
