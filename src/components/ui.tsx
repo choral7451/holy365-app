@@ -12,7 +12,11 @@ export function Screen({ title, children, ...rest }: ScrollViewProps & { title?:
       contentContainerStyle={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 96, paddingHorizontal: 20, gap: 16 }}
       {...rest}
     >
-      {title && <Text style={[styles.largeTitle, { color: c.ink }]}>{title}</Text>}
+      {title && (
+        <Text maxFontSizeMultiplier={1.2} numberOfLines={1} adjustsFontSizeToFit style={[styles.largeTitle, { color: c.ink }]}>
+          {title}
+        </Text>
+      )}
       {children}
     </ScrollView>
   );
@@ -28,7 +32,8 @@ export function Card({ children, style, tone = 'sheet' }: { children: React.Reac
 export function T({ style, tone = 'ink', size = 15, weight = '400', ...rest }: TextProps & { tone?: 'ink' | 'soft' | 'indigo' | 'seal' | 'white'; size?: number; weight?: '400' | '500' | '600' | '700' | '800' }) {
   const c = usePalette();
   const color = { ink: c.ink, soft: c.inkSoft, indigo: c.indigo, seal: c.seal, white: '#fff' }[tone];
-  return <Text style={[{ color, fontSize: size, fontWeight: weight, lineHeight: Math.round(size * 1.45) }, style]} {...rest} />;
+  // Dynamic Type grows text up to 1.35× — enough for readability without breaking fixed layouts
+  return <Text maxFontSizeMultiplier={1.35} style={[{ color, fontSize: size, fontWeight: weight, lineHeight: Math.round(size * 1.45) }, style]} {...rest} />;
 }
 
 export function Button({ title, kind = 'primary', busy, style, ...rest }: PressableProps & { title: string; kind?: 'primary' | 'secondary' | 'danger'; busy?: boolean; style?: ViewStyle }) {
@@ -41,7 +46,13 @@ export function Button({ title, kind = 'primary', busy, style, ...rest }: Pressa
       style={({ pressed }) => [{ backgroundColor: bg, borderRadius: radius.md, paddingVertical: 14, alignItems: 'center', opacity: pressed || rest.disabled ? 0.7 : 1 }, style]}
       {...rest}
     >
-      {busy ? <ActivityIndicator color={fg} /> : <Text style={{ color: fg, fontSize: 16, fontWeight: '600' }}>{title}</Text>}
+      {busy ? (
+        <ActivityIndicator color={fg} />
+      ) : (
+        <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} maxFontSizeMultiplier={1.25} style={{ color: fg, fontSize: 16, fontWeight: '600', paddingHorizontal: 12 }}>
+          {title}
+        </Text>
+      )}
     </Pressable>
   );
 }

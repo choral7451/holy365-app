@@ -36,23 +36,21 @@ export default function Today() {
 
   return (
     <Screen title="Today">
-      <T size={17} tone="soft" style={{ marginTop: -8 }}>
+      <T size={17} tone="soft" numberOfLines={1} style={{ marginTop: -8 }}>
         {user ? `Welcome back, ${user.name}` : ''}
       </T>
 
       <View style={{ flexDirection: 'row', gap: 10 }}>
-        <Card style={{ flex: 1 }}>
-          <T size={26} weight="700">{summary ? summary.streak.current : '–'}</T>
-          <T size={13} tone="soft">day streak</T>
-        </Card>
-        <Card style={{ flex: 1 }}>
-          <T size={26} weight="700">{summary ? summary.today.verses : '–'}</T>
-          <T size={13} tone="soft">verses today</T>
-        </Card>
-        <Card style={{ flex: 1 }}>
-          <T size={26} weight="700">{kjv ? `${percent}%` : '–'}</T>
-          <T size={13} tone="soft">of the Bible</T>
-        </Card>
+        {[
+          [summary ? String(summary.streak.current) : '–', 'day streak'],
+          [summary ? summary.today.verses.toLocaleString() : '–', 'verses today'],
+          [kjv ? `${percent}%` : '–', 'of the Bible'],
+        ].map(([value, label]) => (
+          <Card key={label} style={{ flex: 1, paddingHorizontal: 14 }}>
+            <T size={24} weight="700" numberOfLines={1} adjustsFontSizeToFit>{value}</T>
+            <T size={12} tone="soft" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{label}</T>
+          </Card>
+        ))}
       </View>
 
       <Button
@@ -60,16 +58,14 @@ export default function Today() {
         onPress={() => router.push(last ? `/write/${last.book}/${last.chapter}` : '/write/1/1')}
       />
       <T size={13} tone="soft" style={{ marginTop: -6, textAlign: 'center' }}>
-        {`About 3–4 chapters a day finishes all ${TOTAL_CHAPTERS.toLocaleString()} chapters in a year.`}
+        {`3–4 chapters a day finishes all ${TOTAL_CHAPTERS.toLocaleString()} chapters in a year.`}
       </T>
 
       <Card tone="soft" style={{ marginTop: 8 }}>
         <T size={13} weight="600" tone="indigo">Verse of the day</T>
         <T size={20} weight="500" style={{ marginTop: 10, lineHeight: 31 }}>{verse ?? ' '}</T>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 14 }}>
-          <T tone="soft">{`${bookName(ref.book)} ${ref.chapter}:${ref.verse}`}</T>
-          <Button title="Copy this chapter" style={{ paddingHorizontal: 16, paddingVertical: 10 }} onPress={() => router.push(`/write/${ref.book}/${ref.chapter}?v=${ref.verse}`)} />
-        </View>
+        <T tone="soft" style={{ marginTop: 12 }}>{`${bookName(ref.book)} ${ref.chapter}:${ref.verse}`}</T>
+        <Button title="Copy this chapter" style={{ marginTop: 12, paddingVertical: 12 }} onPress={() => router.push(`/write/${ref.book}/${ref.chapter}?v=${ref.verse}`)} />
       </Card>
     </Screen>
   );

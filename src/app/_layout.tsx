@@ -22,6 +22,8 @@ function RootStack() {
       <Stack.Protected guard={!!user}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="write/[book]/[chapter]" options={{ gestureEnabled: true }} />
+        <Stack.Screen name="contact" />
+        <Stack.Screen name="blocked" />
       </Stack.Protected>
       <Stack.Protected guard={!user}>
         <Stack.Screen name="login" />

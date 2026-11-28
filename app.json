@@ -40,12 +40,17 @@
           }
         }
       ],
-      "expo-secure-store",
       "expo-apple-authentication",
       [
         "@react-native-google-signin/google-signin",
         {
           "iosUrlScheme": "com.googleusercontent.apps.872236907087-4e2eokbu9cbrgu3448rgmnqrg5a14ntl"
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
         }
       ]
     ],

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, RefreshControl, View } from 'react-native';
+import { ActionSheetIOS, Alert, Pressable, RefreshControl, View } from 'react-native';
 import { Card, Screen, T } from '@/components/ui';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
@@ -27,6 +27,23 @@ export default function RankingScreen() {
   const [period, setPeriod] = useState<Period>('week');
   const { data, error, reload } = useFocusData(() => api<Ranking>('GET', `/community/rankings?period=${period}&limit=50&lang=en`), period);
   const current = PERIODS.find(p => p.key === period)!;
+
+  /** Leaderboard names are user content — anyone can report a name or block the person (App Store guideline 1.2) */
+  const moderate = (row: Ranking['rows'][number]) => {
+    const report = () =>
+      api('POST', '/feed/reports', { targetType: 'user', targetId: Number(row.userId), reason: 'inappropriate display name' })
+        .then(() => Alert.alert('Reported', 'Thanks. We review reports within 24 hours.'))
+        .catch(() => Alert.alert('Could not send the report', 'Please try again.'));
+    const block = () =>
+      Alert.alert(`Block ${row.name}?`, 'They will be hidden from your leaderboard. You can unblock them in Settings.', [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Block', style: 'destructive', onPress: () => api('POST', `/users/${row.userId}/block`).then(reload).catch(() => undefined) },
+      ]);
+    ActionSheetIOS.showActionSheetWithOptions(
+      { title: row.name, options: ['Report name', 'Block user', 'Cancel'], destructiveButtonIndex: 1, cancelButtonIndex: 2 },
+      index => (index === 0 ? report() : index === 1 ? block() : undefined),
+    );
+  };
 
   return (
     <Screen title="Leaderboard" refreshControl={<RefreshControl refreshing={false} onRefresh={reload} tintColor={c.indigo} />}>
@@ -73,9 +90,13 @@ export default function RankingScreen() {
             const mine = row.userId === user?.id;
             const top = row.rank <= 3;
             return (
-              <View
+              <Pressable
                 key={row.userId}
+                disabled={mine}
+                onLongPress={() => moderate(row)}
+                onPress={() => moderate(row)}
                 accessibilityLabel={`Rank ${row.rank}, ${row.name}, ${row.verses} verses`}
+                accessibilityHint={mine ? undefined : 'Report or block'}
                 style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 12, borderTopWidth: i === 0 ? 0 : 1, borderTopColor: c.rule }}
               >
                 <T size={15} weight="800" tone={top ? 'indigo' : 'soft'} style={{ width: 28, textAlign: 'center' }}>{String(row.rank)}</T>
@@ -86,12 +107,12 @@ export default function RankingScreen() {
                   {mine ? `${row.name} (you)` : row.name}
                 </T>
                 <T size={14} tone="soft">{`${row.verses.toLocaleString()}`}</T>
-              </View>
+              </Pressable>
             );
           })}
         </View>
       )}
-      <T size={12} tone="soft" style={{ textAlign: 'center' }}>Verses copied · weeks start on Monday (Korea time)</T>
+      <T size={12} tone="soft" style={{ textAlign: 'center' }}>Tap a name to report or block</T>
     </Screen>
   );
 }
