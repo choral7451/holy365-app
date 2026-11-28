@@ -5,7 +5,7 @@ import { GoogleSignin, isCancelledResponse, isSuccessResponse } from '@react-nat
 import { useEffect, useState } from 'react';
 import { Platform, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button, T } from '@/components/ui';
+import { T } from '@/components/ui';
 import { errorText, publicApi } from '@/lib/api';
 import { useAuth, type LoginResult } from '@/lib/auth';
 import { usePalette } from '@/lib/theme';
@@ -65,17 +65,6 @@ export default function Login() {
     }
   };
 
-  // Simulator / local server only — the server accepts this only when HOLY365_DEV_LOGIN=true
-  const dev = async () => {
-    setBusy(true);
-    try {
-      await signIn(await publicApi<LoginResult>('POST', '/auths/dev', { locale: 'en' }));
-    } catch (e) {
-      setError(errorText(e));
-      setBusy(false);
-    }
-  };
-
   return (
     <View style={{ flex: 1, backgroundColor: c.paper, paddingHorizontal: 28, paddingTop: insets.top + 80, paddingBottom: insets.bottom + 32, justifyContent: 'space-between' }}>
       <View>
@@ -112,7 +101,6 @@ export default function Login() {
           <T size={20} weight="700" style={{ color: '#4285F4' }}>G</T>
           <T size={17} weight="600">Continue with Google</T>
         </Pressable>
-        {__DEV__ && <Button title="Dev sign in (local server)" kind="secondary" onPress={dev} busy={busy && !available} />}
         <T tone="soft" size={12} style={{ textAlign: 'center' }}>
           By continuing you agree to the Terms of Use and Privacy Policy.
         </T>
