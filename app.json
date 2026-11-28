@@ -8,7 +8,7 @@
     "scheme": "holy365",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "com.holy365.app",
+      "bundleIdentifier": "com.artinfokorea.holy365",
       "usesAppleSignIn": true,
       "supportsTablet": false,
       "config": {
@@ -23,7 +23,8 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.artinfokorea.holy365"
     },
     "plugins": [
       "expo-router",
