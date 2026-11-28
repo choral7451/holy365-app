@@ -7,17 +7,22 @@
     "development": {
       "developmentClient": true,
       "distribution": "internal",
-      "env": { "EXPO_PUBLIC_API_URL": "https://api-artinfokorea.com" }
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://api-artinfokorea.com"
+      }
     },
     "production": {
       "autoIncrement": true,
-      "env": { "EXPO_PUBLIC_API_URL": "https://api-artinfokorea.com" }
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://api-artinfokorea.com"
+      }
     }
   },
   "submit": {
     "production": {
       "ios": {
-        "appleTeamId": "D7RV3R6ALY"
+        "appleTeamId": "D7RV3R6ALY",
+        "ascAppId": "6840243540"
       }
     }
   }
